@@ -58,7 +58,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Terraform
-        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TERRAFORM_VERSION }}
           terraform_wrapper: false
@@ -134,14 +134,14 @@ jobs:
 
       - name: Set up Terraform
         if: steps.configured.outputs.ok == 'true'
-        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TERRAFORM_VERSION }}
           terraform_wrapper: false
 
       - name: AWS credentials from the OIDC token
         if: steps.configured.outputs.ok == 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.KLOAKWARE_TERRAFORM_PLAN_ROLE_ARN }}
           aws-region: ${{ vars.KLOAKWARE_TERRAFORM_STATE_REGION || 'eu-north-1' }}
@@ -186,14 +186,14 @@ jobs:
 
       - name: Set up Terraform
         if: steps.configured.outputs.ok == 'true'
-        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TERRAFORM_VERSION }}
           terraform_wrapper: false
 
       - name: AWS credentials from the OIDC token
         if: steps.configured.outputs.ok == 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.KLOAKWARE_TERRAFORM_ROLE_ARN }}
           aws-region: ${{ vars.KLOAKWARE_TERRAFORM_STATE_REGION || 'eu-north-1' }}
@@ -247,14 +247,14 @@ jobs:
 
       - name: Set up Terraform
         if: steps.configured.outputs.ok == 'true'
-        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TERRAFORM_VERSION }}
           terraform_wrapper: false
 
       - name: AWS credentials from the OIDC token
         if: steps.configured.outputs.ok == 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.KLOAKWARE_TERRAFORM_ROLE_ARN }}
           aws-region: ${{ vars.KLOAKWARE_TERRAFORM_STATE_REGION || 'eu-north-1' }}
