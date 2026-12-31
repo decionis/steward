@@ -49,7 +49,7 @@
       release, as the Java API the extensions compile against. The two move
       together: a Dependabot bump of one is a bump of the other.
     -->
-    <keycloak.version>26.8.0</keycloak.version>
+    <keycloak.version>26.8.3</keycloak.version>
 
     <junit.version>6.1.3</junit.version>
     <testcontainers.version>1.21.4</testcontainers.version>
